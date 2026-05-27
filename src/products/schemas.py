@@ -33,9 +33,9 @@ class ProductUpdate(CustomBase):
     product_name: str = Field(None, max_length=30)
     supermarket_id: PositiveInt | None = None
     product_price: Decimal | None = None
-    product_discount: Decimal | None = None
     quantity: PositiveInt | Decimal | None = None
     unit_of_measure: UnitOfMeasurement | None = None
+    product_discount: Decimal | None = None
 
 
 class ProductListResponse(CustomBase):
