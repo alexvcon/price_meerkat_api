@@ -8,6 +8,7 @@ from src.supermarkets.schemas import SupermarketResponse
 
 
 class SupermarketDetailResponse(SupermarketResponse):
+    association_id: PositiveInt | None = None
     product_price: Decimal | None = None
     quantity: PositiveInt | Decimal | None = None
     unit_of_measure: UnitOfMeasurement | None = None
@@ -17,7 +18,7 @@ class SupermarketDetailResponse(SupermarketResponse):
 class ProductResponse(CustomBase):
     id: PositiveInt
     product_name: str = Field(..., max_length=30)
-    supermarket: SupermarketDetailResponse | None = None
+    supermarkets: list[SupermarketDetailResponse] = []
 
 
 class ProductCreate(CustomBase):
@@ -31,6 +32,9 @@ class ProductCreate(CustomBase):
 
 class ProductUpdate(CustomBase):
     product_name: str = Field(None, max_length=30)
+
+
+class ProductUpdateSupermarket(CustomBase):
     supermarket_id: PositiveInt | None = None
     product_price: Decimal | None = None
     quantity: PositiveInt | Decimal | None = None
@@ -39,4 +43,4 @@ class ProductUpdate(CustomBase):
 
 
 class ProductListResponse(CustomBase):
-    products: list[ProductResponse]
+    products: list[ProductResponse] = []
