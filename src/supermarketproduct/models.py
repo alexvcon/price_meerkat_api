@@ -25,3 +25,7 @@ class SupermarketProduct(Base):
 
     supermarket: Mapped["Supermarket"] = relationship(back_populates="supermarket_products")
     product: Mapped["Product"] = relationship(back_populates="supermarket_products")
+
+    @property
+    def association_id(self):
+        return self.id
