@@ -52,7 +52,7 @@ async def create_supermarket(payload: SupermarketCreate, session: AsyncSession =
 
 
 @router.patch("/{supermarket_id}", response_model=SupermarketResponse)
-async def update_supermaket(supermarket_id: int, payload: SupermarketUpdate,
+async def update_supermarket(supermarket_id: int, payload: SupermarketUpdate,
                             session: AsyncSession = Depends(get_async_session)):
     supermarket_query = select(Supermarket).where(Supermarket.id == supermarket_id)
     db_supermarket = await session.scalars(supermarket_query)
