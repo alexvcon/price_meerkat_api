@@ -9,6 +9,7 @@ from src.security import check_api_key
 from src.supermarkets.models import Supermarket
 from src.supermarkets.schemas import SupermarketResponse, SupermarketCreate, SupermarketListResponse, SupermarketUpdate
 
+from src.supermarkets import crud
 router = APIRouter(
     prefix="/supermarkets",
     tags=["Supermarkets"],
@@ -17,66 +18,52 @@ router = APIRouter(
 
 
 @router.get("/", response_model=SupermarketListResponse)
-async def get_all_supermarkets(session: AsyncSession = Depends(get_async_session)):
-    supermarket_query = select(Supermarket)
-    db_supermarkets = await session.scalars(supermarket_query)
-    supermarkets_list = db_supermarkets.all()
-    if not supermarkets_list:
+async def read_supermarkets(session: AsyncSession = Depends(get_async_session)):
+    supermarkets = await crud.get_supermarkets(session)
+
+    if not supermarkets:
         raise HTTPException(status_code=404, detail="No supermarkets found")
-    return {"supermarkets": supermarkets_list}
+    return {"supermarkets": supermarkets}
 
 
 @router.get("/{supermarket_id}", response_model=SupermarketResponse)
-async def get_supermarket_by_id(supermarket_id: int, session: AsyncSession = Depends(get_async_session)):
-    supermarket_query = select(Supermarket).where(Supermarket.id == supermarket_id)
-    db_supermarket = await session.scalars(supermarket_query)
-    supermarket_found = db_supermarket.first()
+async def read_supermarket_by_id(supermarket_id: int, session: AsyncSession = Depends(get_async_session)):
 
-    if not supermarket_found:
+    supermarket = await crud.get_supermarket_by_id(supermarket_id=supermarket_id, session=session)
+
+    if not supermarket:
         raise HTTPException(status_code=404, detail="Supermarket not found")
-    return supermarket_found
+    return supermarket
 
 
 @router.post("/", response_model=SupermarketResponse)
 async def create_supermarket(payload: SupermarketCreate, session: AsyncSession = Depends(get_async_session)):
-    new_supermarket = Supermarket(
-        supermarket_name=payload.supermarket_name
-    )
-    session.add(new_supermarket)
-    try:
-        await session.commit()
-        await session.refresh(new_supermarket)
-    except IntegrityError:
-        raise HTTPException(status_code=400, detail="Supermarket already exists")
+    new_supermarket = await crud.create_supermarket(payload=payload, session=session)
+    if not new_supermarket:
+        raise HTTPException(status_code=409, detail="Supermarket already exists")
     return new_supermarket
 
 
 @router.patch("/{supermarket_id}", response_model=SupermarketResponse)
-async def update_supermarket(supermarket_id: int, payload: SupermarketUpdate,
+async def update_supermarket_by_id(supermarket_id: int, payload: SupermarketUpdate,
                             session: AsyncSession = Depends(get_async_session)):
-    supermarket_query = select(Supermarket).where(Supermarket.id == supermarket_id)
-    db_supermarket = await session.scalars(supermarket_query)
-    supermarket_found = db_supermarket.first()
-    if not supermarket_found:
+    supermarket = await crud.get_supermarket_by_id(supermarket_id=supermarket_id, session=session)
+
+    if not supermarket:
         raise HTTPException(status_code=404, detail="Supermarket not found")
 
-    for key, value in payload.model_dump(exclude_unset=True).items():
-        if value is not None:
-            setattr(supermarket_found, key, value)
-    try:
-        await session.commit()
-    except IntegrityError:
-        raise HTTPException(status_code=400, detail="Supermarket already exists")
-    return supermarket_found
+    updated_supermarket = await crud.update_supermarket_by_id(supermarket=supermarket, payload=payload, session=session)
 
+    if not updated_supermarket:
+        raise HTTPException(status_code=400, detail="Supermarket already exists")
+    return updated_supermarket
 
 @router.delete("/{supermarket_id}", status_code=204)
-async def delete_supermarket(supermarket_id: int, session: AsyncSession = Depends(get_async_session)):
-    supermarket_query = select(Supermarket).where(Supermarket.id == supermarket_id)
-    db_supermarket = await session.scalars(supermarket_query)
-    supermarket_found = db_supermarket.first()
-    if not supermarket_found:
+async def delete_supermarket_by_id(supermarket_id: int, session: AsyncSession = Depends(get_async_session)):
+
+    supermarket = await crud.get_supermarket_by_id(supermarket_id=supermarket_id, session=session)
+
+    if not supermarket:
         raise HTTPException(status_code=404, detail="Supermarket not found")
-    await session.delete(supermarket_found)
-    await session.commit()
+    await crud.delete_supermarket(session=session, supermarket=supermarket)
     return None
