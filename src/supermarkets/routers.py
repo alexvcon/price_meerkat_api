@@ -1,15 +1,12 @@
 from fastapi import APIRouter, Depends
 from fastapi import HTTPException
-from sqlalchemy import select
-from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.database import get_async_session
 from src.security import check_api_key
-from src.supermarkets.models import Supermarket
+from src.supermarkets import crud
 from src.supermarkets.schemas import SupermarketResponse, SupermarketCreate, SupermarketListResponse, SupermarketUpdate
 
-from src.supermarkets import crud
 router = APIRouter(
     prefix="/supermarkets",
     tags=["Supermarkets"],
@@ -28,7 +25,6 @@ async def read_supermarkets(session: AsyncSession = Depends(get_async_session)):
 
 @router.get("/{supermarket_id}", response_model=SupermarketResponse)
 async def read_supermarket_by_id(supermarket_id: int, session: AsyncSession = Depends(get_async_session)):
-
     supermarket = await crud.get_supermarket_by_id(supermarket_id=supermarket_id, session=session)
 
     if not supermarket:
@@ -46,7 +42,7 @@ async def create_supermarket(payload: SupermarketCreate, session: AsyncSession =
 
 @router.patch("/{supermarket_id}", response_model=SupermarketResponse)
 async def update_supermarket_by_id(supermarket_id: int, payload: SupermarketUpdate,
-                            session: AsyncSession = Depends(get_async_session)):
+                                   session: AsyncSession = Depends(get_async_session)):
     supermarket = await crud.get_supermarket_by_id(supermarket_id=supermarket_id, session=session)
 
     if not supermarket:
@@ -58,9 +54,9 @@ async def update_supermarket_by_id(supermarket_id: int, payload: SupermarketUpda
         raise HTTPException(status_code=400, detail="Supermarket already exists")
     return updated_supermarket
 
+
 @router.delete("/{supermarket_id}", status_code=204)
 async def delete_supermarket_by_id(supermarket_id: int, session: AsyncSession = Depends(get_async_session)):
-
     supermarket = await crud.get_supermarket_by_id(supermarket_id=supermarket_id, session=session)
 
     if not supermarket:
