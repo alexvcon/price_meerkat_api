@@ -7,23 +7,35 @@ from src.supermarketproduct.unit_of_measurement import UnitOfMeasurement
 from src.supermarkets.schemas import SupermarketResponse
 
 
-class SupermarketDetailResponse(SupermarketResponse):
-    association_id: PositiveInt | None = None
+class SupermarketDetailModel(CustomBase):
+    id: PositiveInt | None = None
     product_price: Decimal | None = None
     quantity: PositiveInt | Decimal | None = None
     unit_of_measure: UnitOfMeasurement | None = None
     product_discount: Decimal | None = None
 
 
+class DetailResponse(SupermarketResponse):
+    detail: SupermarketDetailModel = SupermarketDetailModel()
+
+
+
 class ProductResponse(CustomBase):
     id: PositiveInt
     product_name: str = Field(..., max_length=30)
-    supermarkets: list[SupermarketDetailResponse] = []
+
+
+class ProductResponseDetail(ProductResponse):
+    supermarkets: list[DetailResponse] = []
+
 
 
 class ProductCreate(CustomBase):
     product_name: str = Field(..., max_length=30)
-    supermarket_id: PositiveInt | None = None
+
+
+class ProductCreateDetail(ProductCreate):
+    supermarket_id: PositiveInt
     product_price: Decimal | None = None
     quantity: PositiveInt | Decimal | None = None
     unit_of_measure: UnitOfMeasurement | None = None
@@ -34,7 +46,9 @@ class ProductUpdate(CustomBase):
     product_name: str = Field(None, max_length=30)
 
 
-class ProductUpdateSupermarket(CustomBase):
+
+
+class ProductUpdateDetail(CustomBase):
     supermarket_id: PositiveInt | None = None
     product_price: Decimal | None = None
     quantity: PositiveInt | Decimal | None = None
