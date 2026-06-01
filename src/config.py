@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     api_key: str
     database_ssl_verify: bool
 
+    db_echo: bool = False
+
     @property
     def database_url(self) -> str:
         return f"postgresql+asyncpg://{self.db_user}:{self.db_pass.get_secret_value()}@{self.db_host}:{self.db_port}/{self.db_name}"

@@ -30,7 +30,7 @@ connect_args = build_connect_args()
 
 engine = create_async_engine(
     normalize_database_url(settings.database_url),
-    echo=True,
+    echo=settings.db_echo,
     connect_args=connect_args,
 )
 
