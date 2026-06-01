@@ -17,16 +17,12 @@ router = APIRouter(
 @router.get("/", response_model=SupermarketListResponse)
 async def read_supermarkets(session: AsyncSession = Depends(get_async_session)):
     supermarkets = await crud.get_supermarkets(session)
-
-    if not supermarkets:
-        raise HTTPException(status_code=404, detail="No supermarkets found")
     return {"supermarkets": supermarkets}
 
 
 @router.get("/{supermarket_id}", response_model=SupermarketResponse)
 async def read_supermarket_by_id(supermarket_id: int, session: AsyncSession = Depends(get_async_session)):
     supermarket = await crud.get_supermarket_by_id(supermarket_id=supermarket_id, session=session)
-
     if not supermarket:
         raise HTTPException(status_code=404, detail="Supermarket not found")
     return supermarket
