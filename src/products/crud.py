@@ -75,12 +75,13 @@ async def create_product_detail(session: AsyncSession, payload: ProductCreateDet
         )
         session.add(new_association)
         await session.commit()
-    except IntegrityError:
+    except IntegrityError:# as e:
         await session.rollback()
+        #print(f"errore {e}")
         return None
 
     stmt = select(Product).options(selectinload(
-            Product.supermarket_products)
+            Product.supermarket_products).joinedload(SupermarketProduct.supermarket)
         ).where(Product.id == new_product.id)
 
     result = await session.scalars(stmt)
