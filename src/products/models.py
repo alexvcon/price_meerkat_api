@@ -17,16 +17,18 @@ class Product(Base):
 
     @property
     def supermarkets(self) -> list[dict]:
-            return [
-                {
-                    "association_id": supermarket_product.id,
-                    "id": supermarket_product.supermarket.id,
-                    "supermarket_name": supermarket_product.supermarket.supermarket_name,
+        return [
+
+            {
+                "id": supermarket_product.supermarket.id,
+                "supermarket_name": supermarket_product.supermarket.supermarket_name,
+                "detail": {
+                    "id": supermarket_product.id,
                     "product_price": supermarket_product.product_price,
                     "quantity": supermarket_product.quantity,
                     "unit_of_measure": supermarket_product.unit_of_measure,
                     "product_discount": supermarket_product.product_discount
                 }
-                for supermarket_product in self.supermarket_products
-            ]
-
+            }
+            for supermarket_product in self.supermarket_products
+        ]
