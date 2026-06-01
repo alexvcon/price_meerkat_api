@@ -1,4 +1,5 @@
 from decimal import Decimal
+from enum import unique
 
 from sqlalchemy import Integer, ForeignKey, Numeric, Enum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -14,9 +15,9 @@ class SupermarketProduct(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
 
-    supermarket_id: Mapped[int] = mapped_column(ForeignKey("supermarkets.id"))
+    supermarket_id: Mapped[int] = mapped_column(ForeignKey("supermarkets.id"), unique=True)
 
-    product_id: Mapped[int] = mapped_column(ForeignKey("products.id"))
+    product_id: Mapped[int] = mapped_column(ForeignKey("products.id"), unique=True)
     product_price: Mapped[Decimal | None] = mapped_column(Numeric(10, 2))
     product_discount: Mapped[Decimal | None] = mapped_column(Numeric(10, 2))
 
