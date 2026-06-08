@@ -51,7 +51,7 @@ async def create_product(payload: ProductCreate, session: AsyncSession = Depends
         raise HTTPException(status_code=409, detail="Product already exists")
     return new_product
 
-#bug
+
 @router.post("/details", response_model=ProductResponseDetail, response_model_exclude_none=True)
 async def create_product_detail(payload: ProductCreateDetail, session: AsyncSession = Depends(get_async_session)):
     new_product = await crud.create_product_detail(session=session, payload=payload)
