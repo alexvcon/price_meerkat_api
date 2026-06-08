@@ -75,9 +75,8 @@ async def create_product_detail(session: AsyncSession, payload: ProductCreateDet
         )
         session.add(new_association)
         await session.commit()
-    except IntegrityError:# as e:
+    except IntegrityError:
         await session.rollback()
-        #print(f"errore {e}")
         return None
 
     stmt = select(Product).options(selectinload(
