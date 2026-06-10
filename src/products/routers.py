@@ -33,14 +33,24 @@ async def read_product_by_id(product_id: int, session: AsyncSession = Depends(ge
         raise HTTPException(status_code=404, detail="No products found")
     return product
 
+@router.get("/{product_id}/details", response_model=ProductResponseDetail, response_model_exclude_none=True)
+async def read_product_details_by_id(product_id: int, session: AsyncSession = Depends(get_async_session)):
+    product = await crud.get_product_details_by_id(session=session, product_id=product_id)
+
+    if not product:
+        raise HTTPException(status_code=404, detail="No product found")
+    return product
+
+#todo da rivedere l'inserimento dello stesso prodotto in supermercati diversi. Trovato bug che viola la constraint.
+
 
 @router.get("/{product_id}/supermarket/{supermarket_id}/details", response_model=ProductResponseDetail,
             response_model_exclude_none=True)
-async def read_product_details_by_id(supermarket_id: int, product_id: int,
+async def read_product_details_by_id_supermarket_id(supermarket_id: int, product_id: int,
                                      session: AsyncSession = Depends(get_async_session)):
-    product = await crud.get_product_detail_by_id(session=session, product_id=product_id, supermarket_id=supermarket_id)
+    product = await crud.get_product_detail_by_id_supermarket_id(session=session, product_id=product_id, supermarket_id=supermarket_id)
     if not product:
-        raise HTTPException(status_code=404, detail="No products found")
+        raise HTTPException(status_code=404, detail="No product found")
     return product
 
 
