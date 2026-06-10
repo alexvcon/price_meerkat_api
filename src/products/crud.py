@@ -32,7 +32,19 @@ async def get_products_details(session: AsyncSession):
         return None
 
 
-async def get_product_detail_by_id(session: AsyncSession, product_id: int, supermarket_id: int):
+async def get_product_details_by_id(session: AsyncSession, product_id: int):
+    stmt = select(Product).join(Product.supermarket_products).options(
+        contains_eager(Product.supermarket_products).selectinload(SupermarketProduct.supermarket)
+    ).where(Product.id == product_id)
+    try:
+        result = await session.scalars(stmt)
+        return result.first()
+    except IntegrityError:
+        await session.rollback()
+        return None
+
+
+async def get_product_detail_by_id_supermarket_id(session: AsyncSession, product_id: int, supermarket_id: int):
     stmt = select(Product).join(Product.supermarket_products).options(
         contains_eager(Product.supermarket_products).selectinload(SupermarketProduct.supermarket)
     ).where(Product.id == product_id, SupermarketProduct.supermarket_id == supermarket_id)
@@ -80,13 +92,12 @@ async def create_product_detail(session: AsyncSession, payload: ProductCreateDet
         return None
 
     stmt = select(Product).options(selectinload(
-            Product.supermarket_products).joinedload(SupermarketProduct.supermarket)
-        ).where(Product.id == new_product.id)
+        Product.supermarket_products).joinedload(SupermarketProduct.supermarket)
+                                   ).where(Product.id == new_product.id)
 
     result = await session.scalars(stmt)
     product = result.first()
     return product
-
 
 
 async def update_product(payload: ProductUpdate, session: AsyncSession, product: Product):
