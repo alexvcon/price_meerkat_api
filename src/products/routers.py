@@ -41,7 +41,8 @@ async def read_product_details_by_id(product_id: int, session: AsyncSession = De
         raise HTTPException(status_code=404, detail="No product found")
     return product
 
-#todo da rivedere l'inserimento dello stesso prodotto in supermercati diversi. Trovato bug che viola la constraint.
+
+# da rivedere l'inserimento dello stesso prodotto in supermercati diversi. Trovato bug che viola la constraint.
 
 
 @router.get("/{product_id}/supermarket/{supermarket_id}/details", response_model=ProductResponseDetail,
