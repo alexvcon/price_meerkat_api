@@ -7,7 +7,7 @@ Una piccola API realizzata con FastAPI per gestire prodotti, supermercati e prez
 
 ## Obiettivo del Progetto
 
-Questa repo è stat creata a scopo **di apprendimento**. L'obiettivo principale era quello di costruire la mia prima api, imparare nuove tecnologie e capire come funziona il codice "sotto il cofano".
+Questa repo è stata creata a scopo **di apprendimento**. L'obiettivo principale era quello di costruire la mia prima api, imparare nuove tecnologie e capire come funziona il codice "sotto il cofano".
 
 Essendo quindi un progetto di apprendimento potrebbe contenere aree di miglioramento, refactoring in corso o funzionalità parziali. Tutti i suggerimenti sono sempre ben accetti.
 
