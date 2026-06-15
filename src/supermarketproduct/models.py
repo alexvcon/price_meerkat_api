@@ -1,7 +1,7 @@
 from decimal import Decimal
 from enum import unique
 
-from sqlalchemy import Integer, ForeignKey, Numeric, Enum
+from sqlalchemy import Integer, ForeignKey, Numeric, Enum, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.database import Base
@@ -26,6 +26,10 @@ class SupermarketProduct(Base):
 
     supermarket: Mapped["Supermarket"] = relationship(back_populates="supermarket_products")
     product: Mapped["Product"] = relationship(back_populates="supermarket_products")
+
+    __table_args__ = (
+        UniqueConstraint("product_id", "supermarket_id", name="uq_product_supermarket"),
+    )
 
     @property
     def association_id(self):
