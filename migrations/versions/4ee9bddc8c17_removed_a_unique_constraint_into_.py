@@ -1,4 +1,4 @@
-"""Removed  a unique constraint into supermarketproduct models: field supermarked_id, product_id
+"""Removed  a unique constraint into productlisting models: field supermarked_id, product_id
 
 Revision ID: 4ee9bddc8c17
 Revises: fcd2b912f5f3

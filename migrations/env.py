@@ -8,7 +8,7 @@ from src.database import Base, create_migration_engine
 
 import src.products.models
 import src.supermarkets.models
-import src.supermarketproduct.models
+import src.product_listings.models
 
 config = context.config
 

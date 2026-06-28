@@ -1,4 +1,4 @@
-"""Added a unique constraint into supermarketproduct models: field supermarked_id, product_id
+"""Added a unique constraint into productlisting models: field supermarked_id, product_id
 
 Revision ID: fcd2b912f5f3
 Revises: 0c7ac2dbe2ba

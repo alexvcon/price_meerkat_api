@@ -1,4 +1,4 @@
-"""added unique constraint into supermarketproduct
+"""added unique constraint into productlisting
 
 Revision ID: ca62aba981fb
 Revises: 4ee9bddc8c17

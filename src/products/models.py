@@ -10,7 +10,7 @@ class Product(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     product_name: Mapped[str] = mapped_column(String(30), unique=True)
 
-    supermarket_products: Mapped[list["SupermarketProduct"]] = relationship(
+    product_listings: Mapped[list["ProductListing"]] = relationship(
         back_populates="product",
         cascade="all, delete-orphan",
     )
@@ -20,15 +20,15 @@ class Product(Base):
         return [
 
             {
-                "id": supermarket_product.supermarket.id,
-                "supermarket_name": supermarket_product.supermarket.supermarket_name,
+                "id": listing.supermarket.id,
+                "supermarket_name": listing.supermarket.supermarket_name,
                 "detail": {
-                    "id": supermarket_product.id,
-                    "product_price": supermarket_product.product_price,
-                    "quantity": supermarket_product.quantity,
-                    "unit_of_measure": supermarket_product.unit_of_measure,
-                    "product_discount": supermarket_product.product_discount
+                    "id": listing.id,
+                    "price": listing.price,
+                    "quantity": listing.quantity,
+                    "unit_of_measurement": listing.unit_of_measurement,
+                    "discount": listing.discount
                 }
             }
-            for supermarket_product in self.supermarket_products
+            for listing in self.product_listings
         ]

@@ -34,7 +34,7 @@ engine = create_async_engine(
     connect_args=connect_args,
 )
 
-
+#todo da rivedere
 def create_migration_engine() -> AsyncEngine:
     return create_async_engine(
         normalize_database_url(settings.database_url),

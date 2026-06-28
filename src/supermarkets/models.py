@@ -9,7 +9,7 @@ class Supermarket(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     supermarket_name: Mapped[str] = mapped_column(String(30), unique=True)
 
-    supermarket_products: Mapped[list["SupermarketProduct"]] = relationship(
+    product_listings: Mapped[list["ProductListing"]] = relationship(
         back_populates="supermarket",
         cascade="all, delete-orphan",
     )
