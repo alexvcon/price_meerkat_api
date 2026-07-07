@@ -3,9 +3,9 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload, contains_eager
 
-from src.products.models import Product
 from src.product_listings.models import ProductListing
 from src.product_listings.schemas import ProductListingCreate, ProductListingUpdate, ProductWithListingCreate
+from src.products.models import Product
 
 
 async def list_products_with_listings(session: AsyncSession):
@@ -64,7 +64,6 @@ async def create_product_with_listing(session: AsyncSession, payload: ProductWit
             price=payload.price,
             quantity=payload.quantity,
             unit_of_measurement=payload.unit_of_measurement,
-            discount=payload.discount
         )
         session.add(new_listing)
         await session.commit()
@@ -89,7 +88,6 @@ async def create_listing_for_existing_product(session: AsyncSession, payload: Pr
             price=payload.price,
             quantity=payload.quantity,
             unit_of_measurement=payload.unit_of_measurement,
-            discount=payload.discount
         )
         session.add(new_listing)
         await session.commit()
@@ -110,7 +108,8 @@ async def create_listing_for_existing_product(session: AsyncSession, payload: Pr
     return product
 
 
-async def update_listing_by_product_and_supermarket(payload: ProductListingUpdate, session: AsyncSession, product_id: int, supermarket_id: int):
+async def update_listing_by_product_and_supermarket(payload: ProductListingUpdate, session: AsyncSession,
+                                                    product_id: int, supermarket_id: int):
     stmt = (select(ProductListing).where(
         ProductListing.product_id == product_id,
         ProductListing.supermarket_id == supermarket_id
