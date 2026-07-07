@@ -27,7 +27,6 @@ class Product(Base):
                     "price": listing.price,
                     "quantity": listing.quantity,
                     "unit_of_measurement": listing.unit_of_measurement,
-                    "discount": listing.discount
                 }
             }
             for listing in self.product_listings

@@ -1,10 +1,11 @@
 from decimal import Decimal
+
 from sqlalchemy import Integer, ForeignKey, Numeric, Enum, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.database import Base
-from src.products.models import Product
 from src.product_listings.unit_of_measurement import UnitOfMeasurement
+from src.products.models import Product
 from src.supermarkets.models import Supermarket
 
 
@@ -17,7 +18,6 @@ class ProductListing(Base):
 
     product_id: Mapped[int] = mapped_column(ForeignKey("products.id"))
     price: Mapped[Decimal | None] = mapped_column("product_price", Numeric(10, 2))
-    discount: Mapped[Decimal | None] = mapped_column("product_discount", Numeric(10, 2))
 
     quantity: Mapped[Decimal | None] = mapped_column(Numeric(10, 3))
     unit_of_measurement: Mapped[UnitOfMeasurement | None] = mapped_column("unit_of_measure", Enum(UnitOfMeasurement))
