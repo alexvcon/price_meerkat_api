@@ -53,7 +53,7 @@ price_meerkat_api/
 ├── README.md
 ├── alembic.ini                     # File di configurazione di Alembic
 └── requirements.txt       
-
+'''
 ## Obiettivi raggiunti
 
 1. **Progettazione di una REST API:** ho imparato a strutturare endpoint per gestire risorse come prodotti, supermercati e associazioni tra prodotti e supermercati, usando i metodi HTTP come GET, POST, PATCH e DELETE.
