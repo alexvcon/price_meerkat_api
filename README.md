@@ -18,6 +18,42 @@ Essendo quindi un progetto di apprendimento potrebbe contenere aree di miglioram
 * **Database:** PostgreSQL |
 Ho scelto postgresql+asyncpg, quindi PostgreSQL con driver asincrono asyncpg. Le migrazioni sono gestite con Alembic.
 
+## Struttura del Progetto
+
+```text
+price_meerkat_api/
+├── migrations/                     # Migrazioni database gestite con Alembic
+├── src/                            # Codice sorgente principale dell'applicazione
+│   ├── product_listings/           # Modulo per l'associazione prodotti-supermercati e prezzi
+│   │   ├── __init__.py
+│   │   ├── crud.py                 # Operazioni CRUD asincrone sul database
+│   │   ├── models.py               # Modelli SQLAlchemy
+│   │   ├── routers.py              # Endpoint REST
+│   │   ├── schemas.py              # Schemi di validazione Pydantic
+│   │   └── unit_of_measurement.py
+│   ├── products/                   # Modulo per la gestione dei prodotti
+│   │   ├── __init__.py
+│   │   ├── crud.py
+│   │   ├── models.py
+│   │   ├── routers.py
+│   │   └── schemas.py
+│   ├── supermarkets/               # Modulo per la gestione dei supermercati
+│   │   ├── __init__.py
+│   │   ├── crud.py
+│   │   ├── models.py
+│   │   ├── routers.py
+│   │   └── schemas.py
+│   ├── __init__.py
+│   ├── config.py                   # Configurazione e variabili d'ambiente
+│   ├── database.py                 # Connessione e sessione SQLAlchemy Async
+│   ├── main.py                     # Entry point dell'applicazione FastAPI
+│   ├── schemas.py                  # Schemi Pydantic condivisi
+│   └── security.py                 # Autenticazione e gestione X-API-Key
+├── .gitignore
+├── README.md
+├── alembic.ini                     # File di configurazione di Alembic
+└── requirements.txt       
+
 ## Obiettivi raggiunti
 
 1. **Progettazione di una REST API:** ho imparato a strutturare endpoint per gestire risorse come prodotti, supermercati e associazioni tra prodotti e supermercati, usando i metodi HTTP come GET, POST, PATCH e DELETE.
